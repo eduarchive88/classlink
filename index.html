@@ -94,7 +94,7 @@
     </div>
 
     <script>
-        // 전체 데이터 리스트 (추가된 항목 포함)
+        // 전체 데이터 리스트
         const studentLinks = [
             { 
                 name: "하이러닝", 
@@ -133,8 +133,8 @@
                 defaultIcon: "bot"
             },
             { 
-                name: "스쿨이코노미", 
-                url: "https://student-economy.vercel.app/", 
+                name: "클래스이코노미", 
+                url: "https://classeconomy.eduarchive.duckdns.org/", 
                 driveImg: "https://drive.google.com/file/d/19-UpON1x9-JHNeMeajSrKZ5eO-XZy0ap/view?usp=drive_link",
                 defaultIcon: "trending-up"
             },
@@ -166,7 +166,7 @@
                 const id = dIndex !== -1 ? parts[dIndex + 1] : null;
                 return id ? `https://drive.google.com/thumbnail?id=${id}&sz=w200` : '';
             }
-            return url; // 구글 드라이브가 아니면 (유튜브 등) 그대로 반환
+            return url;
         }
 
         const grid = document.getElementById('linkGrid');
@@ -202,10 +202,8 @@
             lucide.createIcons();
         }
 
-        // 초기 실행
         render();
 
-        // 검색 기능
         document.getElementById('searchInput').addEventListener('input', (e) => {
             const term = e.target.value.toLowerCase();
             document.querySelectorAll('.link-card').forEach(card => {
